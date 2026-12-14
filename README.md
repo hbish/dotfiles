@@ -68,6 +68,12 @@ cp -R ~/.dotfiles/hammerspoon ~/.hammerspoon
 
 Enable `Privacy & Security > Accessibility` access for Hammerspoon, Karabiner-Elements and AltTab.
 
+6. macOS settings (run after the Brewfile, then log out and back in)
+
+```
+~/.dotfiles/scripts/macos-defaults.sh
+```
+
 # Not in the Brewfile
 
 Install by hand: Spark Desktop, Spring, Vowen, Recordly, Guidejar, Antigravity IDE,
