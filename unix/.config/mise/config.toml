@@ -1,0 +1,5 @@
+[tools]
+java = "25"
+node = "lts"
+pnpm = "10.28.0"
+yarn = "latest"

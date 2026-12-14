@@ -129,12 +129,18 @@ unset key
 # }}} End configuration added by Zim install
 
 eval "$(starship init zsh)"
+eval "$(mise activate zsh)"
+eval "$(omp completions zsh)"
 
 
 # pnpm
-export PNPM_HOME="/Users/bshi/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+# Added by Antigravity IDE
+export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/libpq/bin:$PATH"

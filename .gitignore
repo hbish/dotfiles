@@ -75,4 +75,13 @@ fabric.properties
 # karabiner backup
 unix/.config/karabiner/automatic_backups/
 
+.DS_Store
 
+# files apps write into stow-linked config dirs
+unix/.config/kitty/*.bak
+unix/.config/kitty/*.backup-*
+unix/.config/zed/prompts/
+unix/.config/gh/hosts.yml
+unix/.config/herdr/*.log
+unix/.config/herdr/session.json
+unix/.config/herdr/release-notes.json

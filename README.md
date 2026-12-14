@@ -4,8 +4,9 @@ personal setups and other things
 
 # folders
 
-- git - git configuration
+- git - git configuration (`.gitconfig`, `.gitignore_global`)
 - hammerspoon - contains automation scripts
+- idea - JetBrains IDE properties/vmoptions
 - scripts - contains various bash/zsh scripts
 - windows - window specific dot files
 - unix - configuration for zsh and other programs
@@ -13,17 +14,24 @@ personal setups and other things
     - starship - shell prompt
     - kitty - terminal
     - karabiner - keybinding (for mac)
+    - zed - editor settings
+    - mise - runtime versions (node, java, pnpm, yarn)
+    - gh - GitHub CLI settings (`hosts.yml` holds the auth token and is ignored)
+    - btop - resource monitor
+    - herdr - agent multiplexer
 
 # Installation
 
 0. Prereq
-- Homebrew
+- Xcode Command Line Tools and Homebrew
 
 ```
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-1. Clone the repo
+1. Clone the repo (copy your SSH key over or add a new one to GitHub first)
 
 ```
 git clone git@github.com:hbish/dotfiles.git ~/.dotfiles
@@ -35,21 +43,34 @@ git clone git@github.com:hbish/dotfiles.git ~/.dotfiles
 brew bundle --file ~/.dotfiles/Brewfile
 ```
 
-3. Make zsh as default shell (not required for Mac)
+3. Symlink with stow (move aside any default files it reports as conflicts).
+   Create `~/.config` first, otherwise stow links the whole `~/.config` into this repo.
 
 ```
-chsh -s /usr/local/bin/zsh
-```
-
-4. Symlink manually (todo write script here)
-
-```
+mkdir -p ~/.config
 cd ~/.dotfiles
-stow <folder_name>
+stow unix git
+```
+
+4. Runtimes
+
+```
+mise install
 ```
 
 5. Hammerspoon
 
 Set up the `~/.hammerspoon` directory (note, hammerspoon configs can not be a symlink).
 
-Enable `Privacy & Security > Accessibility` access for Hammerspoon
+```
+cp -R ~/.dotfiles/hammerspoon ~/.hammerspoon
+```
+
+Enable `Privacy & Security > Accessibility` access for Hammerspoon, Karabiner-Elements and AltTab.
+
+# Not in the Brewfile
+
+Install by hand: Spark Desktop, Spring, Vowen, Recordly, Guidejar, Antigravity IDE,
+IntelliJ IDEA and DataGrip (via JetBrains Toolbox).
+Fonts: copy `~/Library/Fonts` from the old machine (includes Pragmasevka Nerd Font, used by kitty).
+Microsoft 365, Defender, Company Portal and PaperCut come from work device enrolment.
